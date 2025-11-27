@@ -54,5 +54,16 @@ public class SimulationState {
         }
     }
 
+    //update history
+    public void updateHistory(){
+        Map<ResourceType, Integer> copy = new EnumMap<>(ResourceType.class); //new map created
+
+        for (ResourceType type : ResourceType.values()) { //loop
+            copy.put(type, inventory.getOrDefault(type, 0)); //adds the current resource
+        }
+
+        resourceHistory.add(copy);
+    }
+
     
 }
