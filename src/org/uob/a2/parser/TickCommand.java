@@ -4,7 +4,7 @@ public class TickCommand{
         super(words);
     }
 
-    public String execute(ctx){
+    public String execute(Context ctx){
         return "Simulation Ticked by 1";
     }
 }

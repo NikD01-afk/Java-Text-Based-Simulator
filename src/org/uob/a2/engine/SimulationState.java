@@ -28,5 +28,31 @@ public class SimulationState {
         return consumers;
     }
 
+    //required methods
+    public void updateResource(ResourceType resource, int amount){
+        inventory.put(resource, amount); //Used hashmap put method for updating resources
+    }
+
+    //adding resource
+    public void addResource(ResourceType resource, int amount){
+        inventory.put(resource, amount +(inventory.getOrDefault(resource,0)));
+    }
+
+    //get resource amount
+    public int getResourceAmount(ResourceType resource){
+        return inventory.getOrDefault(resource, 0); //gets resource amount.If it doesn't exist returns 0
+    }
+
+    public boolean removeResource(ResourceType resource, int amount){
+        currentAmount = inventory.getOrDefault(resource,0); //basically the getResourceAmount method
+        if (amount<current){
+            inventory.put(resource, currentAmount-amount); //subtract current amount by amount
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+
     
 }

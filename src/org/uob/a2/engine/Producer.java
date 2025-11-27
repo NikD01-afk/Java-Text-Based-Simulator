@@ -24,5 +24,10 @@ public abstract class Producer extends Entity implements Tickable {
     public abstract void produce(Context ctx);
     public abstract String toCSV();
 
+    //tick method
+    public void tick(Context ctx){
+        produce(ctx);
+    }
+
 
 }

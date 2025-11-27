@@ -33,4 +33,9 @@ public abstract class Converter extends Entity implements Tickable {
     }
     
     public abstract void convert(Context ctx);
+
+    //converter tick method
+    public void tick(Context ctx){
+        convert(ctx);
+    }
 }
