@@ -32,8 +32,20 @@ public class Parser {
             return new CheatCommand(words); //an instance of the cheat command
         }
 
-        if (firstPart.equals("tick")){
-            return new TickCommand(words);
+        if (firstPart.equals("tick") | firstPart.equals("t")){
+            return new TickCommand(words); //if tick or t is pressed- we know this is an instance of the tick command
+        }
+
+        if (firstPart.equals("load") | firstPart.equals("l")){
+            return new LoadCommand(words); //instance of load command
+        }
+
+        if (firstPart.equals("save") | firstPart.equals("s")){
+            return new SaveCommand(words);
+        }
+
+        if (firstPart.equals("graph") | firstPart.equals("g")){
+            return new GraphCommand(words);
         }
 
         
