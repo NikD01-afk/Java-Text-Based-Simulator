@@ -5,7 +5,7 @@ import org.uob.a2.engine.*;
 import java.util.List;
 
 public class SaveCommand{
-    puclic SaveCommand(list<String> words){
+    public SaveCommand(List<String> words){
         super(words);
     }
 

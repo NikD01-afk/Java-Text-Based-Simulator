@@ -5,7 +5,7 @@ import org.uob.a2.engine.*;
 import java.util.List;
 
 public class HelpCommand extends Command{
-    public HelpCommand(list<String> words){
+    public HelpCommand(List<String> words){
         super(words);
     }
 
@@ -29,6 +29,7 @@ public class HelpCommand extends Command{
     }
 
     public String generalHelp();{
-        String result = "Available commands\n\n  help<topic>:      Shows info about a certain topic\n  build|b <entity>:      Builds a producer or converter\n  tick:      Advance the simulation one tick\n  cheat:      A cheat code option that creates a large amount of each resource for testing\n  info|i <resources|entities>:       Display information about the current resources or entities in the simulation\n  graph|g <resource>:      Display a text-based graph of the specified resource over time\n   save|s <filename>:      Save the current current state of the simulation to a text file";
+        String result = "Available commands\n\n  help<topic>:      Shows info about a certain topic\n  build|b <entity>:      Builds a producer or converter\n  tick:      Advance the simulation one tick\n  cheat:      A cheat code option that creates a large amount of each resource for testing\n  info|i <resources|entities>:       Display information about the current resources or entities in the simulation\n  graph|g <resource>:      Display a text-based graph of the specified resource over time\n   save|s <filename>:      Save the current current state of the simulation to a text file\n   load|l <filename>:      Load the current state of the simulation from a text file";
+        return result;
     }
 }

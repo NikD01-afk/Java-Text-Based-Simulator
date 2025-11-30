@@ -5,7 +5,7 @@ import org.uob.a2.engine.*;
 import java.util.List;
 
 public class LoadCommand extends Command{
-    public LoadCommand(list<String> words){
+    public LoadCommand(List<String> words){
         super(words);
     }
 

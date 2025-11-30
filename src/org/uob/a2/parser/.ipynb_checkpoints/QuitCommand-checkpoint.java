@@ -11,7 +11,6 @@ public class QuitCommand extends Command{ //inherits from command class
     }
 
     public String execute(Context ctx){
-        break;
         return "You quit the game";
     }
 }

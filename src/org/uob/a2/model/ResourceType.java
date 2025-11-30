@@ -5,4 +5,6 @@ public enum ResourceType {
     METAL,
     CREDITS,
     //KEEP THE ABOVE FOR TESTING BUT ADD YOUR OWN
+    LEATHER,
+    SILK,
 }

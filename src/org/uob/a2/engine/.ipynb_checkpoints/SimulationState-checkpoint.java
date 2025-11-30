@@ -16,6 +16,13 @@ public class SimulationState {
     private Map<ResourceType, Integer> inventory = new EnumMap<>(ResourceType.class);
     private List<Map<ResourceType, Integer>> resourceHistory = new ArrayList<>();
 
+    //constructor
+    public SimulationState(){
+        this.producers = new ArrayList<>();
+        this.converters = new ArrayList<>();
+        this.consumers = new ArrayList<>();
+    }
+
     public List<Producer> getProducers() {
         return producers;
     }
@@ -44,8 +51,8 @@ public class SimulationState {
     }
 
     public boolean removeResource(ResourceType resource, int amount){
-        currentAmount = inventory.getOrDefault(resource,0); //basically the getResourceAmount method
-        if (amount<current){
+        int currentAmount = inventory.getOrDefault(resource,0); //basically the getResourceAmount method
+        if (amount<=currentAmount){
             inventory.put(resource, currentAmount-amount); //subtract current amount by amount
             return true;
         }
@@ -63,6 +70,10 @@ public class SimulationState {
         }
 
         resourceHistory.add(copy);
+    }
+
+    public List<Map<ResourceType, Integer>> getHistory(){
+        return resourceHistory;
     }
 
     
