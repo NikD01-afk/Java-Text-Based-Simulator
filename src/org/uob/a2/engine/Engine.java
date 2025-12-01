@@ -32,6 +32,9 @@ public class Engine {
     // USED FOR TESTING
     public void initialiseDefaults() {
         //ADD ALL THE ENTITIES YOU CREATE TO THE PRODUCER, CONVERTER AND CONSUMER LISTS IN SIMULATIONSTATE HERE.
+        //My entities
+        //producers
+        
     }
 
     //Save(writing to file)
@@ -70,6 +73,40 @@ public class Engine {
 
             writer.flush();
             writer.close();
+        }
+
+        catch(Exception e){
+            return "No such file";
+        }
+    }
+
+    public String load(String filename){
+        Path file = Paths.getPath(filename);
+        try{
+            InputStream input = new BufferedInputStream(Files.newInputStream(file)); //link between program and file
+            BufferedReader reader = new BufferedReader(new InputStreamReader(input));
+            currentTick = 0;
+            for (ResourceType  r : ResourceType.values()){
+                state.updateResource(0);
+            }
+            
+            String s = reader.readLine();
+            while (s!=null){ //continue readin until end of file reached
+                for (ResourceType r: ResourceType.values()){
+                    if (s.startsWith(r.name() + ",")){ //if we see a resource like "metal,"
+                        //split at comma because CSV
+                        String [] array = s.split(",");
+                        //get amount of that resource
+                        int amount = Integer.parseInt(array[1]);
+                        state.updateResource(r,amount);
+                    }
+                }
+
+                s = reader.readLine();
+            }
+
+            reader.close();
+            return "Loaded " + filename + ".";
         }
 
         catch(Exception e){
