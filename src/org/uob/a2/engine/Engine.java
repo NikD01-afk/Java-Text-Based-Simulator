@@ -27,7 +27,7 @@ public class Engine {
         //creating context for this nextTick method
         Context ctx = new Context(this,state);
         currentTick++;
-        //tick on all entities
+        //tick on all entities using for loop
         for (Producer p : state.getProducers()){
             p.tick(ctx);
         }
@@ -39,7 +39,7 @@ public class Engine {
             c.tick(ctx);
         }
 
-        state.updateHistory();
+        state.updateHistory(); //updates history
         return "Completed " + currentTick + ".";
     }
 
@@ -54,7 +54,7 @@ public class Engine {
 
     //Save(writing to file)
     public String save(String filename){
-        try{
+        try{ //data directory created now
             Path dataPath = Paths.get("data");
 
             //what if file doesn't exist
@@ -66,10 +66,10 @@ public class Engine {
             OutputStream output = new BufferedOutputStream(Files.newOutputStream(file,CREATE,TRUNCATE_EXISTING));
             BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(output));
 
-            writer.write("CurrentTick," + getCurrentTick());
-            writer.newLine();
+            writer.write("CurrentTick," + getCurrentTick()); //writes the current tick to the file
+            writer.newLine(); 
 
-            writer.write("CREDITS," + state.getResourceAmount(ResourceType.CREDITS));
+            writer.write("CREDITS," + state.getResourceAmount(ResourceType.CREDITS)); //writes the no. of credits to the file
             writer.newLine();
 
             writer.write("METAL," + state.getResourceAmount(ResourceType.METAL));
@@ -78,8 +78,8 @@ public class Engine {
             writer.write("ORE," + state.getResourceAmount(ResourceType.ORE));
             writer.newLine();
 
-            for (Producer p : state.getProducers()){
-                writer.write(p.toCSV());
+            for (Producer p : state.getProducers()){ //loop through all producers
+                writer.write(p.toCSV()); //write them in the file
                 writer.newLine();
             }
 
@@ -94,7 +94,7 @@ public class Engine {
             }
 
             writer.flush();
-            writer.close();
+            writer.close(); //close file
             return "Saved " + filename + ".";
         }
 
@@ -106,7 +106,7 @@ public class Engine {
     public String load(String filename){
         try{
 
-            Path dataPath = Paths.get("data");
+            Path dataPath = Paths.get("data"); //data directory
             Path file = dataPath.resolve(filename);
 
             //what if file doesn't exist
