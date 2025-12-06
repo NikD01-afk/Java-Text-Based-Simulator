@@ -24,7 +24,22 @@ public class Engine {
     }
 
     public String nextTick(){
+        //creating context for this nextTick method
+        Context ctx = new Context(this,state);
         currentTick++;
+        //tick on all entities
+        for (Producer p : state.getProducers()){
+            p.tick(ctx);
+        }
+        
+        for (Converter c : state.getConverters()){
+            c.tick(ctx);
+        }
+        for (Consumer c : state.getConsumers()){
+            c.tick(ctx);
+        }
+
+        state.updateHistory();
         return "Completed " + currentTick + ".";
     }
 
@@ -39,12 +54,19 @@ public class Engine {
 
     //Save(writing to file)
     public String save(String filename){
-        Path file = Paths.getPath(filename);
         try{
+            Path dataPath = Paths.get("data");
+
+            //what if file doesn't exist
+            if (!Files.exists(dataPath)){
+                Files.createDirectories(dataPath);
+            }
+            
+            Path file = dataPath.resolve(filename); //full path
             OutputStream output = new BufferedOutputStream(Files.newOutputStream(file,CREATE,TRUNCATE_EXISTING));
             BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(output));
 
-            writer.write("CurrentTick," + state.getCurrentTick());
+            writer.write("CurrentTick," + getCurrentTick());
             writer.newLine();
 
             writer.write("CREDITS," + state.getResourceAmount(ResourceType.CREDITS));
@@ -61,18 +83,19 @@ public class Engine {
                 writer.newLine();
             }
 
-            for (Converter c : state.getConverters){
+            for (Converter c : state.getConverters()){
                 writer.write(c.toCSV());
                 writer.newLine();
             }
 
-            for (Consumer con : state.getConsumers){
+            for (Consumer con : state.getConsumers()){
                 writer.write(con.toCSV());
                 writer.newLine();
             }
 
             writer.flush();
             writer.close();
+            return "Saved " + filename + ".";
         }
 
         catch(Exception e){
@@ -81,13 +104,20 @@ public class Engine {
     }
 
     public String load(String filename){
-        Path file = Paths.getPath(filename);
         try{
+
+            Path dataPath = Paths.get("data");
+            Path file = dataPath.resolve(filename);
+
+            //what if file doesn't exist
+            if (!Files.exists(file)){
+                return "File not found";
+            }
             InputStream input = new BufferedInputStream(Files.newInputStream(file)); //link between program and file
             BufferedReader reader = new BufferedReader(new InputStreamReader(input));
             currentTick = 0;
             for (ResourceType  r : ResourceType.values()){
-                state.updateResource(0);
+                state.updateResource(r, 0);
             }
             
             String s = reader.readLine();
@@ -114,6 +144,6 @@ public class Engine {
         }
     }
 
-    
+
 
 }

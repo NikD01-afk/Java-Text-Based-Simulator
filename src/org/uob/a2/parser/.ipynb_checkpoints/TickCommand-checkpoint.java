@@ -1,6 +1,12 @@
-public class TickCommand{
+package org.uob.a2.parser;
 
-    public TickCommand(){
+import org.uob.a2.*;
+import org.uob.a2.engine.*;
+import java.util.List;
+
+public class TickCommand extends Command{
+
+    public TickCommand(List <String> words){
         super(words);
     }
 

@@ -4,7 +4,7 @@ import org.uob.a2.*;
 import org.uob.a2.engine.*;
 import java.util.List;
 
-public class SaveCommand{
+public class SaveCommand extends Command{
     public SaveCommand(List<String> words){
         super(words);
     }
