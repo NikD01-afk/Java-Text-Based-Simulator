@@ -24,4 +24,8 @@ public abstract class Consumer extends Entity implements Tickable {
     }
 
     public abstract void consume(Context ctx);
+
+    public void tick(Context ctx){
+        consume(ctx);
+    }
 }

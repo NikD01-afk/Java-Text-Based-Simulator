@@ -6,6 +6,17 @@ import java.util.List;
 import java.util.ArrayList;
 import java.nio.file.*;
 import static java.nio.file.StandardOpenOption.*;
+//producer imports for initialiseDefaults()
+import org.uob.a2.model.Crocodile;
+import org.uob.a2.model.Snake;
+import org.uob.a2.model.Goat;
+import org.uob.a2.model.SilkWorm;
+//converters
+import org.uob.a2.model.TanningMachine;
+import org.uob.a2.model.ShearingMachine;
+
+//consumer
+import org.uob.a2.model.ExoticJacket;
 
 public class Engine {
 
@@ -49,6 +60,26 @@ public class Engine {
         //ADD ALL THE ENTITIES YOU CREATE TO THE PRODUCER, CONVERTER AND CONSUMER LISTS IN SIMULATIONSTATE HERE.
         //My entities
         //producers
+        Producer crocodile = new Crocodile();
+        Producer snake = new Snake();
+        Producer silkWorm = new SilkWorm();
+        Producer goat = new Goat();
+
+        // converters
+        Converter shearingMachine = new ShearingMachine();
+        Converter tanningMachine = new TanningMachine();
+
+        //Consumers
+        Consumer exoticJacket = new ExoticJacket();
+
+        // Add ALL to state
+        state.getProducers().add(crocodile);
+        state.getProducers().add(snake);
+        state.getProducers().add(silkWorm);
+        state.getProducers().add(goat);
+        state.getConverters().add(shearingMachine);
+        state.getConverters().add(tanningMachine);
+        state.getConsumers().add(exoticJacket);        
         
     }
 

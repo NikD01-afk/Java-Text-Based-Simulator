@@ -7,6 +7,7 @@ import java.util.ArrayList;
 
 import java.util.EnumMap;
 import java.util.Map;
+import org.uob.a2.model.ExoticJacket;
 
 public class SimulationState {
 
@@ -21,6 +22,7 @@ public class SimulationState {
         this.producers = new ArrayList<>();
         this.converters = new ArrayList<>();
         this.consumers = new ArrayList<>();
+        this.consumers.add(new ExoticJacket());
     }
 
     public List<Producer> getProducers() {
