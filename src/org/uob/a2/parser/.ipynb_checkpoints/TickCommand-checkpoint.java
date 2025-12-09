@@ -11,6 +11,7 @@ public class TickCommand extends Command{
     }
 
     public String execute(Context ctx){
+        ctx.engine().nextTick();
         return "Simulation Ticked by 1";
     }
 }

@@ -72,7 +72,7 @@ public class Engine {
         //Consumers
         Consumer exoticJacket = new ExoticJacket();
 
-        // Add ALL to state
+        // Add all entities to state
         state.getProducers().add(crocodile);
         state.getProducers().add(snake);
         state.getProducers().add(silkWorm);
@@ -100,15 +100,20 @@ public class Engine {
             writer.write("CurrentTick," + getCurrentTick()); //writes the current tick to the file
             writer.newLine(); 
 
-            writer.write("CREDITS," + state.getResourceAmount(ResourceType.CREDITS)); //writes the no. of credits to the file
+            /*writer.write("CREDITS," + state.getResourceAmount(ResourceType.CREDITS)); //writes the no. of credits to the file
             writer.newLine();
 
             writer.write("METAL," + state.getResourceAmount(ResourceType.METAL));
             writer.newLine();
 
             writer.write("ORE," + state.getResourceAmount(ResourceType.ORE));
-            writer.newLine();
+            writer.newLine();*/
 
+            for (ResourceType type : ResourceType.values()){
+                writer.write(type.name() + "," + state.getResourceAmount(type));
+                writer.newLine();
+            }
+            
             for (Producer p : state.getProducers()){ //loop through all producers
                 writer.write(p.toCSV()); //write them in the file
                 writer.newLine();
@@ -161,6 +166,28 @@ public class Engine {
                         int amount = Integer.parseInt(array[1]);
                         state.updateResource(r,amount);
                     }
+                }
+                //if current line starts with any of these entities we recover them
+                if (s.startsWith("Crocodile,")){ 
+                    state.getProducers().add(new Crocodile());
+                }
+
+                if (s.startsWith("Silk Worm,")){
+                    state.getProducers().add(new SilkWorm());
+                }
+                if (s.startsWith("Snake,")){
+                    state.getProducers().add(new Snake());
+                }
+                if (s.startsWith("Goat,")){
+                    state.getProducers().add(new Goat());
+                }
+
+                if (s.startsWith("Tanning Machine,")){
+                    state.getConverters().add(new TanningMachine());
+                }
+
+                if (s.startsWith("Shearing Machine,")){
+                    state.getConverters().add(new ShearingMachine());
                 }
 
                 s = reader.readLine();

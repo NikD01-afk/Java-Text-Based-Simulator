@@ -15,15 +15,6 @@ public class LoadCommand extends Command{
             return "Must be in form load|l <filename>";
         }
 
-        else{
-            try{
-                ctx.engine().load(filename);
-                return "Loaded the file" + filename + ".";
-            }
-
-            catch (Exception e){
-                return "File doesn't exist";
-            }
-        }
+        return ctx.engine().load(filename);
     }
 }

@@ -3,6 +3,7 @@ package org.uob.a2.parser;
 import org.uob.a2.*;
 import org.uob.a2.engine.*;
 import java.util.List;
+import org.uob.a2.model.*;
 
 public class BuildCommand extends Command{ //inherits from command class
     //Constructor
@@ -16,8 +17,36 @@ public class BuildCommand extends Command{ //inherits from command class
             return "If you want to build something it needs to be in form build <producer OR converter>";
         }
 
+        if (entity.equals("crocodile")){
+            ctx.state().getProducers().add(new Crocodile());
+            return "Crocodile has been created";
+        }
+        else if (entity.equals("snake")){
+            ctx.state().getProducers().add(new Snake());
+            return "Snake has been created";
+        }
+
+        else if (entity.equals("silk worm")){
+            ctx.state().getProducers().add(new SilkWorm());
+            return "Silk Worm has been created";
+        }
+
+        else if (entity.equals("goat")){
+            ctx.state().getProducers().add(new Goat());
+            return "Goat has been created";
+        }
+
+        else if (entity.equals("tanning machine")){
+            ctx.state().getConverters().add(new TanningMachine());
+            return "A Tanning machine has been built";
+        }
+
+        else if (entity.equals("shearing machine")){
+            ctx.state().getConverters().add(new ShearingMachine());
+            return "A Shearing Machine has been built";
+        }
         else{
-            return ("You built" + entity + ".");
+            return "This is an unknown entity";
         }
     }
 }

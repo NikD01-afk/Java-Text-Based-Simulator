@@ -22,7 +22,7 @@ public class SimulationState {
         this.producers = new ArrayList<>();
         this.converters = new ArrayList<>();
         this.consumers = new ArrayList<>();
-        this.consumers.add(new ExoticJacket());
+        //this.consumers.add(new ExoticJacket());
     }
 
     public List<Producer> getProducers() {

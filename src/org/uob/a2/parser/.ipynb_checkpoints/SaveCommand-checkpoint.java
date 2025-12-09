@@ -16,16 +16,7 @@ public class SaveCommand extends Command{
             return "Must be in form save|s <filename>";
         }
 
-        else{
-            try{
-                ctx.engine().save(filename);
-                return "Saved to" + filename + ".";
-            }
-
-            catch(Exception e){
-                return "There is no such file";
-            }
-        }
+        return ctx.engine().save(filename);
 
         
     }
