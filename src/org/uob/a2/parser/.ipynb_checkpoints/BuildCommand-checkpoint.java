@@ -53,7 +53,7 @@ public class BuildCommand extends Command{ //inherits from command class
         }
 
         else if (entity.startsWith("tanning machine")){
-            if (ctx.state().getResourceAmount(ResourceType.CREDITS) < 10){
+            if (ctx.state().getResourceAmount(ResourceType.CREDITS) < 20){
                 return "Not enough credits to build a tanning machine";
             }
             ctx.state().getConverters().add(new TanningMachine());
@@ -62,7 +62,7 @@ public class BuildCommand extends Command{ //inherits from command class
         }
 
         else if (entity.startsWith("shearing machine")){
-            if (ctx.state().getResourceAmount(ResourceType.CREDITS) < 10){
+            if (ctx.state().getResourceAmount(ResourceType.CREDITS) < 20){
                 return "Not enough credits to build a shearing machine";
             }
             ctx.state().getConverters().add(new ShearingMachine());

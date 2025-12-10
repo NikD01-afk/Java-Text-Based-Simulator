@@ -57,6 +57,9 @@ public class Parser {
             return new HelpCommand(words);
         }
 
+        else if (firstPart.equals("sell"))
+            return new SellCommand(words);
+
         else{
             return new InvalidCommand(words);
         }
