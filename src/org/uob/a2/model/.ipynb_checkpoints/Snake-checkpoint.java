@@ -17,4 +17,6 @@ public class Snake extends Producer{
     public String toCSV(){
         return "Snake," + getProduct() + "," + getAmount();
     }
+
+
 }

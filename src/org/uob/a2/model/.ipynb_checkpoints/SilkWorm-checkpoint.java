@@ -16,5 +16,6 @@ public class SilkWorm extends Producer{
         return "Silk Worm," + getProduct() + "," + getAmount();
     }
 
+
     
 }

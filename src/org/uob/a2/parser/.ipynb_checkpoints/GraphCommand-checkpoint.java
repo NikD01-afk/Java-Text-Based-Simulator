@@ -36,24 +36,24 @@ public class GraphCommand extends Command{ //inherits from command class
             return "Nothing to graph for this topic";
         }
 
-        List <Integer> resourceValues = new ArrayList<>();
-        for (Map<ResourceType, Integer> snap : history){
-            resourceValues.add(snap.getOrDefault(type, 0));
-        }
+        int max = history.get(history.size() - 1).getOrDefault(type,0); // final value
 
-        String result = type.name() + "\n";
-        int max = Collections.max(resourceValues);
+        //graph height
+        int rows = Math.min(history.size(), 5); //we will go back last 5 ticks or the si
+        String result = type.name() + ":\n"; //e.g. "silk" then go to next line
 
-        //50 wide
-        double scale = (max == 0) ? 1 : (max / 50.0);
-
-        for (int val : resourceValues){
-            int bars = (int)(val/scale);
-            for (int i = 0; i<bars; i++) {
-                result += "#";
+        // for last 5 ticks
+        for (int i = history.size() - rows; i < history.size(); i++) {
+            int val = history.get(i).getOrDefault(type,0); //gets value of resource
+            int barLength = (max > 0) ? (val * 40 / max) : 0; //length of bar is now set
+            for (int j = 0; j < barLength; j++) {
+                result += "#"; //display hash for graph visualisation
             }
-            result += "\n";
+            result +="\n"; //next line after row is complete
         }
+
+        //scale just like vid demonstration
+        result += "0   "+ (max/2) + "   "+ max;
 
         return result;
     }

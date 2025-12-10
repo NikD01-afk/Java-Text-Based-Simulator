@@ -18,7 +18,11 @@ public class BuildCommand extends Command{ //inherits from command class
         }
 
         if (entity.equals("crocodile")){
+            if (ctx.state().getResourceAmount(ResourceType.CREDITS) < 10){
+                return "Not enough credits to create a crocodile";
+            }
             ctx.state().getProducers().add(new Crocodile());
+            ctx.state().removeResource(ResourceType.CREDITS,10);
             return "Crocodile has been created";
         }
         else if (entity.equals("snake")){
@@ -49,4 +53,7 @@ public class BuildCommand extends Command{ //inherits from command class
             return "This is an unknown entity";
         }
     }
+
+
+    
 }

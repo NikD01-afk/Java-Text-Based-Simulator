@@ -19,4 +19,5 @@ public class ShearingMachine extends Converter{
     public String toCSV(){
         return "Shearing Machine," + getInput() + "," + getInputAmount() + "," + getOutput() + "," + getOutputAmount();
     }
+
 }

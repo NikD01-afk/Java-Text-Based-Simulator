@@ -14,7 +14,7 @@ public class CheatCommand extends Command{
 
         //lets loop through the resources and add large amounts
         for (ResourceType type: ResourceType.values()){
-            ctx.state().addResource(type,1000);
+            ctx.state().addResource(type,1000); //adds 1000 to each resource
         }
         return "Activated cheat command - Adding resources and credits!";
     }

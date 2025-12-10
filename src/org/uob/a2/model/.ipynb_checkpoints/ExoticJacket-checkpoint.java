@@ -10,11 +10,20 @@ public class ExoticJacket extends Consumer{
     }
 
     public void consume(Context ctx){
-        ctx.state().removeResource(getProduct(),getAmount());
+        if (ctx.state().getResourceAmount(getProduct()) >= getAmount()){
+            ctx.state().removeResource(getProduct(),getAmount()); //for tets
+            ctx.state().removeResource(ResourceType.SILK,10); //remove 10 silk
+            ctx.state().removeResource(ResourceType.CASHMERE,10); //remove 10 cashmere
+            ctx.state().addResource(ResourceType.EXOTIC_JACKET,1); //add an exotic jacket
+        }
     }
 
     //csv method
     public String toCSV(){
         return "Exotic Jacket," + getProduct() + "," + getAmount();
     }
+
+
+
+    
 }

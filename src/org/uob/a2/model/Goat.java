@@ -15,4 +15,5 @@ public class Goat extends Producer{
     public void produce(Context ctx){
         ctx.state().addResource(getProduct(),getAmount()); //produces 10 goat skin
     }
+
 }

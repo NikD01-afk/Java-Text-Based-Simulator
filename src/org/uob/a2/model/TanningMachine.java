@@ -31,4 +31,5 @@ public class TanningMachine extends Converter{
     public String toCSV(){
         return "Tanning Machine," + getInput() + "," + getInputAmount() + "," + getOutput() + "," + getOutputAmount();
     }
+
 }
