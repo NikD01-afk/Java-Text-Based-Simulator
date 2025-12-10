@@ -22,7 +22,7 @@ public class InfoCommand extends Command{ //inherits from command class
             return displayResources(ctx.state());
         }
 
-        else if (resourceORentity.equals("resources")){
+        else if (resourceORentity.equals("entities")){
             return displayEntities(ctx.state());
         }
         else{
@@ -51,7 +51,7 @@ public class InfoCommand extends Command{ //inherits from command class
 
         //loop converters
         for (Converter c : state.getConverters()){
-            result += c.getName() + "-" + "1" + " [" + c.getInput() + " x" + "---> " + c.getOutput() + " x" + c.getOutputAmount() + "]" + "\n";
+            result += c.getName() + "-" + "1" + " [" + c.getInput() + " x" + c.getInputAmount() + "---> " + c.getOutput() + " x" + c.getOutputAmount() + "]" + "\n";
         }
 
         for (Consumer c : state.getConsumers()){

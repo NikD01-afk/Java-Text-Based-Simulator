@@ -152,12 +152,15 @@ public class Engine {
             InputStream input = new BufferedInputStream(Files.newInputStream(file)); //link between program and file
             BufferedReader reader = new BufferedReader(new InputStreamReader(input));
             currentTick = 0;
+
             for (ResourceType  r : ResourceType.values()){
                 state.updateResource(r, 0);
             }
             
+            StringBuilder output = new StringBuilder();
             String s = reader.readLine();
             while (s!=null){ //continue readin until end of file reached
+                output.append(s).append("\n");
                 for (ResourceType r: ResourceType.values()){
                     if (s.startsWith(r.name() + ",")){ //if we see a resource like "metal,"
                         //split at comma because CSV
@@ -194,7 +197,7 @@ public class Engine {
             }
 
             reader.close();
-            return "Loaded " + filename + ".";
+            return "Loaded " + filename + ":" + output.toString();
         }
 
         catch(Exception e){

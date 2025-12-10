@@ -10,10 +10,11 @@ public class HelpCommand extends Command{
     }
 
     public String execute(Context ctx){
-        String topic = words.get(1);
         if (words.size()<2){
             return generalHelp();
         }
+
+        String topic = words.get(1);
 
         if (topic.equals("build")){
             return "Use build|b <entity> to Build a producer or converter";

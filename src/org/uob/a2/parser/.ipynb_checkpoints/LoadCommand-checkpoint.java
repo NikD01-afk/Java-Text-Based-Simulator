@@ -10,10 +10,10 @@ public class LoadCommand extends Command{
     }
 
     public String execute(Context ctx){
-        String filename = words.get(1);
         if (words.size()<2){
             return "Must be in form load|l <filename>";
         }
+        String filename = words.get(1);
 
         return ctx.engine().load(filename);
     }
